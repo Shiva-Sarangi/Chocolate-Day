@@ -1,0 +1,130 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: url("https://img.freepik.com/premium-vector/chocolate-food-background-realistic-style_98292-39170.jpg")
+    no-repeat center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: opacity 0.4s ease;
+}
+
+body.fade-out {
+  opacity: 0;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    rgba(255, 214, 232, 0.7),
+    rgba(255, 179, 217, 0.8)
+  );
+  backdrop-filter: blur(3px);
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  padding: 20px;
+}
+
+.card {
+  max-width: 420px;
+  padding: 35px 25px;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  text-align: center;
+  animation: float 4s ease-in-out infinite;
+}
+
+.gift-page .card {
+  animation: none;
+}
+
+h1 {
+  color: #5b1b1b;
+  font-size: 2rem;
+  margin-bottom: 15px;
+}
+
+p {
+  color: #3b0a0a;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.choco-box {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  font-size: 2.2rem;
+  margin-bottom: 25px;
+}
+
+.choco-box span {
+  animation: bounce 2s infinite;
+}
+
+.choco-box span:nth-child(2) { animation-delay: 0.3s; }
+.choco-box span:nth-child(3) { animation-delay: 0.6s; }
+
+.btn {
+  padding: 12px 28px;
+  border-radius: 30px;
+  border: none;
+  background: linear-gradient(135deg, #7b2e2e, #3e0f0f);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.45);
+}
+
+.back-btn {
+  margin-top: 15px;
+  background: linear-gradient(135deg, #4a148c, #7b1fa2);
+}
+
+.silk-img {
+  width: 350px;
+  margin: 20px 0;
+  animation: pulse 2.5s infinite;
+}
+
+/* Animations */
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: 1.6rem; }
+  p { font-size: 1rem; }
+}
